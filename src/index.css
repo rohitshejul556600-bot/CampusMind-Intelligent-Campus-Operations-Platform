@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-paper: #f7f7f5;
+    --bg-surface: #ffffff;
+    --grid-hairline: rgba(58, 58, 56, 0.2);
+    --grid-strong: #3a3a38;
+    --text-primary: #161816;
+    --text-secondary: #4a4a46;
+    --forest-primary: #1a3c2b;
+    --forest-hover: #122b1e;
+    --accent-coral: #ff8c69;
+    --accent-mint: #9effbf;
+    --accent-gold: #f4d35e;
+  }
+
+  html {
+    font-family: "General Sans", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background-color: var(--bg-paper);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  .font-mono-data {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #1a3c2b;
+    outline-offset: 2px;
+  }
+}
+
+/* Seamless SVG mosaic background: Paper (#F7F7F5) rectangular panels divided by 0.5px #3A3A38 hairlines at 0.3 opacity */
+.campus-backdrop {
+  background-color: #f7f7f5;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360' viewBox='0 0 360 360'%3E%3Crect width='360' height='360' fill='%23F7F7F5'/%3E%3Cg fill='%23F7F7F5' stroke='%233A3A38' stroke-width='0.5' stroke-opacity='0.3'%3E%3Crect x='0' y='0' width='180' height='120'/%3E%3Crect x='180' y='0' width='90' height='180'/%3E%3Crect x='270' y='0' width='90' height='90'/%3E%3Crect x='270' y='90' width='90' height='90'/%3E%3Crect x='0' y='120' width='90' height='120'/%3E%3Crect x='90' y='120' width='90' height='60'/%3E%3Crect x='90' y='180' width='180' height='90'/%3E%3Crect x='270' y='180' width='90' height='180'/%3E%3Crect x='0' y='240' width='90' height='120'/%3E%3Crect x='90' y='270' width='180' height='90'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 360px 360px;
+  background-repeat: repeat;
+}
+
+.blueprint-rail {
+  background-color: #f7f7f5;
+  border-bottom: 1px solid rgba(58, 58, 56, 0.2);
+}
+
+.blueprint-panel {
+  background-color: #f7f7f5;
+  border: 1px solid rgba(58, 58, 56, 0.2);
+  border-radius: 2px;
+}
+
+.blueprint-inset {
+  background-color: #ffffff;
+  border: 1px solid rgba(58, 58, 56, 0.2);
+  border-radius: 2px;
+}
+
+.blueprint-btn {
+  background-color: #ffffff;
+  border: 1px solid rgba(58, 58, 56, 0.25);
+  border-radius: 2px;
+  color: #1a3c2b;
+  transition: background-color 140ms ease-out, border-color 140ms ease-out, color 140ms ease-out;
+}
+
+.blueprint-btn:hover:not(:disabled) {
+  background-color: #efefeb;
+  border-color: #1a3c2b;
+}
+
+.blueprint-btn:active:not(:disabled) {
+  background-color: #e6e6e1;
+}
+
+.blueprint-btn-primary {
+  background-color: #1a3c2b;
+  border: 1px solid #1a3c2b;
+  border-radius: 2px;
+  color: #f7f7f5;
+  transition: background-color 140ms ease-out, border-color 140ms ease-out;
+}
+
+.blueprint-btn-primary:hover:not(:disabled) {
+  background-color: #122b1e;
+  border-color: #122b1e;
+}
+
+.blueprint-btn-primary:active:not(:disabled) {
+  background-color: #0d1f15;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-orbit-slow {
+  animation: orbit-spin 20s linear infinite;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
